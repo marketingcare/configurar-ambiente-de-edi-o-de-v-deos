@@ -4,7 +4,7 @@
 Uso: python3 gerar.py <treinamento.json> <pasta-do-projeto-hyperframes>
 
 O projeto precisa ter em assets/: gsap.min.js, logo-care-recortada.png, o vídeo-base
-(campo "video") e sfx/ com clique-mouse.mp3 e pop-sutil.mp3 (CC0, @fastmotion/sfx).
+(campo "video"), o recorte da legenda (campo "video_legenda", só com faixa_legenda) e sfx/ com clique-mouse.mp3 e pop-sutil.mp3 (CC0, @fastmotion/sfx).
 """
 import html
 import json
@@ -31,11 +31,13 @@ def zoom_em(zooms, t):
     return z
 
 
-def cam_xy(cx, cy, z, fw, fh):
+def cam_xy(cx, cy, z, fw, fh, faixa=0):
+    """Centraliza (cx, cy) na área visível acima da faixa de legenda."""
     x = fw / 2 - cx * z
-    y = fh / 2 - cy * z
+    y = (fh - faixa) / 2 - cy * z
     x = min(0, max(fw - fw * z, x))
-    y = min(0, max(fh - fh * z, y))
+    # com faixa: o zoom nunca mostra a legenda ampliada acima da faixa sem zoom
+    y = min(0, max((fh - faixa) * (1 - z) if faixa else fh - fh * z, y))
     return round(x, 2), round(y, 2)
 
 
@@ -225,6 +227,7 @@ def gerar_tela(cfg):
     card_h = round(fh * k)
     zooms = cfg["zooms"]
     passos = cfg["passos"]
+    faixa = cfg.get("faixa_legenda", 0)  # altura (px da fonte) da legenda gravada no rodapé
 
     # ---- cabeçalhos dos passos (faixa superior)
     cab_html, cab_js = [], []
@@ -348,11 +351,25 @@ def gerar_tela(cfg):
     # ---- zoom da câmera
     cam_js = []
     for i, (t, cx, cy, z) in enumerate(zooms):
-        x, y = cam_xy(cx, cy, z, fw, fh)
+        x, y = cam_xy(cx, cy, z if z > 1 else 1, fw, fh, faixa if z > 1 else 0)
         if i == 0:
             cam_js.append(f'tl.set("#cam", {{ x: {x}, y: {y}, scale: {z}, transformOrigin: "0 0" }}, 0);')
         else:
             cam_js.append(f'tl.to("#cam", {{ x: {x}, y: {y}, scale: {z}, duration: 0.8, ease: "power2.inOut" }}, {t:.2f});')
+        # faixa da legenda original (sem zoom) aparece enquanto há zoom
+        if faixa:
+            zant = zooms[i - 1][3] if i else 1.0
+            if z > 1 and zant <= 1:
+                cam_js.append(f'tl.to("#faixa", {{ opacity: 1, duration: 0.35, ease: "power2.out" }}, {t:.2f});')
+            elif z <= 1 and zant > 1:
+                cam_js.append(f'tl.to("#faixa", {{ opacity: 0, duration: 0.35, ease: "power2.in" }}, {t + 0.45:.2f});')
+    faixa_html = ""
+    if faixa:
+        faixa_html = (
+            f'<div id="faixa">'
+            f'<video id="faixa-video" class="clip" src="{cfg["video_legenda"]}" data-start="0" data-duration="{dur}" data-track-index="1" playsinline muted data-has-audio="false" data-volume="0"></video>'
+            f'</div>'
+        )
 
     # ---- avisos (cartões sobre a tela)
     av_html, av_js = [], []
@@ -381,6 +398,9 @@ def gerar_tela(cfg):
     #stage {{ position: absolute; left: 0; top: 0; width: {fw}px; height: {fh}px; transform-origin: 0 0; transform: scale({k:.6f}); }}
     #cam {{ position: absolute; left: 0; top: 0; width: {fw}px; height: {fh}px; }}
     #tela-video {{ position: absolute; left: 0; top: 0; width: {fw}px; height: {fh}px; object-fit: fill; }}
+    #faixa {{ position: absolute; left: 0; bottom: 0; width: {CARD_W}px; height: {faixa * k:.2f}px; overflow: hidden; opacity: 0;
+      border-top: 3px solid rgba(34,191,196,.85); box-shadow: 0 -10px 24px rgba(0,0,0,.25); }}
+    #faixa-video {{ position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; }}
     .mk {{ position: absolute; width: 0; height: 0; }}
     .ring, .ripple, .dot, .ok {{ position: absolute; border-radius: 50%; }}
     .ring {{ background: rgba(34,191,196,.10); }}
@@ -409,7 +429,7 @@ def gerar_tela(cfg):
     <div id="card"><div id="card-in"><div id="stage"><div id="cam">
       <video id="tela-video" class="clip" src="{cfg["video"]}" data-start="0" data-duration="{dur}" data-track-index="0" playsinline data-has-audio="true" data-volume="1"></video>
       {"".join(mk_html)}
-    </div></div></div></div>
+    </div></div>{faixa_html}</div></div>
     <div id="prog"><div id="prog-bar"></div>{ticks}</div>
     {"".join(av_html)}
   </div>
