@@ -1,0 +1,10 @@
+# Mídia pesada dos treinamentos (fica fora do git)
+*.mov
+*.mp4
+*.wav
+treinamentos/*/bruto/
+treinamentos/*/base/
+treinamentos/*/analise/pts/
+treinamentos/*/previa*/*.png
+treinamentos/*/video/.hyperframes/
+treinamentos/*/video/renders/

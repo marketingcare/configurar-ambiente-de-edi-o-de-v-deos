@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Poppins", sans-serif; color: #fff; }
+    #enc-resumo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #enc-chip { font-size: 28px; font-weight: 800; letter-spacing: .3em; color: #22BFC4; margin-bottom: 18px; }
+    #enc-tit { font-size: 76px; font-weight: 800; margin-bottom: 50px; }
+    #enc-tit b { color: #22BFC4; }
+    #enc-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 60px; }
+    .enc-item { display: flex; align-items: center; gap: 18px; font-size: 32px; font-weight: 600; width: 700px; }
+    .enc-n { flex: none; width: 54px; height: 54px; border-radius: 50%; background: #C9504A; display: flex; align-items: center;
+      justify-content: center; font-size: 28px; font-weight: 800; }
+    #enc-final { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #enc-logo { width: 380px; height: auto; margin-bottom: 50px; }
+    #enc-contato { font-size: 52px; font-weight: 800; }
+    #enc-bom { margin-top: 16px; font-size: 34px; font-weight: 500; color: rgba(255,255,255,.75); }
+  </style>
+  <div id="root" data-composition-id="encerramento" data-width="1920" data-height="1080">
+    <div id="enc-resumo">
+      <div id="enc-chip">RESUMO</div>
+      <div id="enc-tit">Lançamento de <b>Cirurgia</b></div>
+      <div id="enc-lista"><div class="enc-item" id="enc-item1"><span class="enc-n">1</span>Abrir um novo atendimento</div><div class="enc-item" id="enc-item2"><span class="enc-n">2</span>Identificar o pet</div><div class="enc-item" id="enc-item3"><span class="enc-n">3</span>Incluir a solicitação de autorização</div><div class="enc-item" id="enc-item4"><span class="enc-n">4</span>Solicitar a autorização da cirurgia</div><div class="enc-item" id="enc-item5"><span class="enc-n">5</span>Escolher a cirurgia</div><div class="enc-item" id="enc-item6"><span class="enc-n">6</span>Anexar o exame e informar o peso</div><div class="enc-item" id="enc-item7"><span class="enc-n">7</span>No dia da cirurgia</div></div>
+    </div>
+    <div id="enc-final">
+      <img id="enc-logo" src="assets/logo-care-recortada.png" alt="CARE" />
+      <div id="enc-contato">Dúvidas? Procure a gerência.</div>
+      <div id="enc-bom">Bom trabalho!</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#enc-chip", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.1);
+    tl.fromTo("#enc-tit", { opacity: 0, scale: 0.9, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "back.out(1.4)" }, 0.25);
+    tl.fromTo(".enc-item", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out", stagger: 0.08 }, 0.6);
+    tl.to("#enc-resumo", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power3.in" }, 3.95);
+    tl.fromTo("#enc-final", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 4.15);
+    tl.fromTo("#enc-logo", { opacity: 0, scale: 0.4, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.6)" }, 4.2);
+    tl.fromTo("#enc-contato", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 4.6);
+    tl.fromTo("#enc-bom", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 4.9);
+    window.__timelines["encerramento"] = tl;
+  </script>
+</template>

@@ -1,0 +1,92 @@
+{
+  "titulo_linha1": "Lançamento de",
+  "titulo_destaque": "Cirurgia",
+  "subtitulo": "Passo a passo no sistema CARE · Equipe interna",
+  "aprender": ["Abrir o atendimento", "Pedir a autorização", "Lançar a cirurgia"],
+  "video": "assets/tela.mp4",
+  "fonte_largura": 912,
+  "fonte_altura": 480,
+  "duracao_tela": 129.5,
+  "contato_final": "Dúvidas? Procure a gerência.",
+
+  "passos": [
+    { "t": 0.0,   "chip": "TREINAMENTO", "titulo": "Lançamento de Cirurgia" },
+    { "t": 5.9,   "chip": "PASSO 1", "titulo": "Abrir um novo atendimento" },
+    { "t": 16.8,  "chip": "PASSO 2", "titulo": "Identificar o pet" },
+    { "t": 31.6,  "chip": "PASSO 3", "titulo": "Incluir a solicitação de autorização" },
+    { "t": 54.6,  "chip": "PASSO 4", "titulo": "Solicitar a autorização da cirurgia" },
+    { "t": 68.9,  "chip": "PASSO 5", "titulo": "Escolher a cirurgia" },
+    { "t": 84.3,  "chip": "PASSO 6", "titulo": "Anexar o exame e informar o peso" },
+    { "t": 114.0, "chip": "PASSO 7", "titulo": "No dia da cirurgia" }
+  ],
+
+  "zooms": [
+    [0.0,   456, 240, 1.0],
+    [6.0,   120, 190, 1.7],
+    [11.6,  456, 240, 1.0],
+    [12.6,  260, 360, 1.5],
+    [16.0,  456, 240, 1.0],
+    [16.9,  380, 330, 1.4],
+    [31.0,  456, 240, 1.0],
+    [31.8,  470, 330, 1.25],
+    [40.6,  600, 270, 1.3],
+    [50.4,  250, 330, 1.5],
+    [52.6,  456, 240, 1.0],
+    [57.3,  620, 330, 1.5],
+    [64.2,  456, 240, 1.0],
+    [68.6,  400, 200, 1.4],
+    [79.6,  450, 280, 1.4],
+    [84.2,  250, 320, 1.6],
+    [91.8,  456, 240, 1.0],
+    [94.4,  350, 260, 1.35],
+    [100.2, 456, 240, 1.0],
+    [102.2, 450, 160, 1.4],
+    [106.3, 456, 240, 1.0],
+    [107.6, 600, 290, 1.5],
+    [113.9, 456, 240, 1.0],
+    [124.2, 120, 190, 1.7]
+  ],
+
+  "marcas": [
+    { "t": 6.6,   "d": 1.5, "x": 54,  "y": 75,  "tipo": "clique", "texto": "Menu", "lado": "r" },
+    { "t": 8.2,   "d": 1.8, "x": 60,  "y": 157, "tipo": "clique", "texto": "Prestador de Serviço", "lado": "r" },
+    { "t": 10.1,  "d": 1.5, "x": 55,  "y": 182, "tipo": "clique", "texto": "Preparar Atendimento", "lado": "r" },
+    { "t": 13.0,  "d": 2.8, "x": 160, "y": 413, "tipo": "clique", "texto": "Novo Atendimento", "lado": "t" },
+    { "t": 17.2,  "d": 4.0, "x": 260, "y": 305, "tipo": "seta",   "texto": "Digite o nome ou o código do pet", "lado": "t" },
+    { "t": 21.6,  "d": 3.8, "x": 560, "y": 305, "tipo": "ok",     "texto": "Preenchido automaticamente", "lado": "t" },
+    { "t": 26.0,  "d": 5.0, "x": 78,  "y": 330, "tipo": "clique", "texto": "Ver as informações do pet", "lado": "r" },
+    { "t": 31.9,  "d": 2.0, "x": 255, "y": 290, "tipo": "clique", "texto": "Grupo de Procedimento", "lado": "t" },
+    { "t": 34.0,  "d": 1.8, "x": 124, "y": 368, "tipo": "clique", "texto": "001 - Consultas", "lado": "r" },
+    { "t": 36.0,  "d": 1.8, "x": 665, "y": 290, "tipo": "clique", "texto": "Procedimento", "lado": "t" },
+    { "t": 38.0,  "d": 2.5, "x": 515, "y": 383, "tipo": "clique", "texto": "Solicitação de Autorização", "lado": "l" },
+    { "t": 47.6,  "d": 2.2, "x": 515, "y": 306, "tipo": "clique", "texto": "Solicitação de Autorização 2", "lado": "l" },
+    { "t": 50.8,  "d": 1.6, "x": 93,  "y": 382, "tipo": "clique", "texto": "Adicionar", "lado": "r" },
+    { "t": 53.8,  "d": 1.4, "x": 122, "y": 424, "tipo": "clique", "texto": "Salvar", "lado": "r" },
+    { "t": 57.7,  "d": 2.6, "x": 400, "y": 335, "tipo": "seta",   "texto": "Atendimento da cirurgia", "lado": "t" },
+    { "t": 60.4,  "d": 1.8, "x": 828, "y": 339, "tipo": "clique", "texto": "Ações", "lado": "l" },
+    { "t": 62.3,  "d": 1.8, "x": 853, "y": 405, "tipo": "clique", "texto": "Solicitar Autorização", "lado": "l" },
+    { "t": 68.9,  "d": 1.8, "x": 510, "y": 153, "tipo": "clique", "texto": "Grupo de Procedimento", "lado": "t" },
+    { "t": 70.7,  "d": 8.8, "x": 208, "y": 203, "tipo": "clique", "texto": "008 - Cirurgias (geral)", "lado": "r" },
+    { "t": 80.4,  "d": 1.9, "x": 510, "y": 223, "tipo": "clique", "texto": "Procedimento", "lado": "t" },
+    { "t": 82.4,  "d": 1.8, "x": 228, "y": 389, "tipo": "clique", "texto": "Castração", "lado": "r" },
+    { "t": 84.6,  "d": 4.8, "x": 190, "y": 300, "tipo": "seta",   "texto": "Anexe o exame em JPEG ou PDF", "lado": "r" },
+    { "t": 92.2,  "d": 1.9, "x": 148, "y": 205, "tipo": "clique", "texto": "Selecione o arquivo", "lado": "r" },
+    { "t": 94.8,  "d": 3.2, "x": 510, "y": 354, "tipo": "seta",   "texto": "Informe o peso", "lado": "t" },
+    { "t": 98.3,  "d": 1.8, "x": 222, "y": 158, "tipo": "clique", "texto": "Salvar", "lado": "r" },
+    { "t": 102.4, "d": 3.8, "x": 510, "y": 70,  "tipo": "ok",     "texto": "Cadastrado com sucesso!", "lado": "b" },
+    { "t": 111.7, "d": 2.3, "x": 711, "y": 265, "tipo": "clique", "texto": "Situação: Pendente", "lado": "l", "cor": "coral" },
+    { "t": 124.9, "d": 1.5, "x": 55,  "y": 157, "tipo": "clique", "texto": "Prestador de Serviço", "lado": "r" },
+    { "t": 126.4, "d": 2.9, "x": 54,  "y": 207, "tipo": "clique", "texto": "Realizar Atendimento", "lado": "r" }
+  ],
+
+  "avisos": [
+    {
+      "t": 40.6, "d": 9.6, "chip": "IMPORTANTE",
+      "linhas": ["Cada cirurgia no mesmo pet = <b>1 solicitação</b>.", "Para outra cirurgia, use <b>Solicitação de Autorização 2</b>."]
+    },
+    {
+      "t": 114.3, "d": 9.6, "chip": "NO DIA DA CIRURGIA",
+      "linhas": ["1. Aguarde a <b>central autorizar</b> no sistema.", "2. Siga a 2ª etapa do Lançamento de Procedimentos:", "<b>Menu › Prestador de Serviço › Realizar Atendimento</b>"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+1
+00:00:00,000 --> 00:00:08,880
+e o lançamento de cirurgia no sistema quer. Vamos para o passo a passo. Menú, pré-estador
+
+2
+00:00:08,880 --> 00:00:21,740
+de serviço, prepara atendimento. Novo atendimento. Aqui pode ser o nome ou cônico do Pet. Os
+
+3
+00:00:21,740 --> 00:00:28,400
+campos são preenchidos automaticamente. Para visualizar todas as informações do Pet,
+
+4
+00:00:28,400 --> 00:00:36,700
+caso necessário, clica no ícone. Grupo de procedimentos. Seleciona consulta. Procedimento.
+
+5
+00:00:37,240 --> 00:00:44,500
+Selecionar solicitação de autorização. Importante saber que para cada cirurgia no mesmo Pet,
+
+6
+00:00:44,760 --> 00:00:52,480
+uma solicitação. Se for solicitar outra, selecionar solicitação de autorização 2. Adiciona salvar.
+
+7
+00:00:54,680 --> 00:01:03,880
+Na relação de atendimento, selecionar a cirurgia desejada e clicar em ações. Solicitar autorização.
+
+8
+00:01:05,600 --> 00:01:12,980
+Os campos são preenchidos automaticamente. Grupo de procedimentos. Selecionar cirurgia geral ou
+
+9
+00:01:12,980 --> 00:01:20,580
+específica, como o oculares, hortopéticas ou tratamento anontológico. Vamos selecionar cirurgia
+
+10
+00:01:20,580 --> 00:01:30,420
+geral. Procedimento castração. Em arquivo, inclui o arquivo em JPEG ou o PDF dos resultados de
+
+11
+00:01:30,420 --> 00:01:49,120
+exame ou imagem. Coloca o peso. Salvar. Procedimento cadastrado com sucesso. Solicita o procedimento
+
+12
+00:01:49,120 --> 00:01:57,960
+castração de macho. Situação pendente. No dia da cirurgia, após a central já ter autorizado no
+
+13
+00:01:57,960 --> 00:02:03,300
+sistema, estar continuidade seguindo o mesmo processo da segunda etapa do lançamento de
+
+14
+00:02:03,300 --> 00:02:07,340
+procedimentos. Menú, prestador de serviço, realizar atendimento.
+

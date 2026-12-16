@@ -1,0 +1,14 @@
+e o lançamento de cirurgia no sistema quer. Vamos para o passo a passo. Menú, pré-estador
+de serviço, prepara atendimento. Novo atendimento. Aqui pode ser o nome ou cônico do Pet. Os
+campos são preenchidos automaticamente. Para visualizar todas as informações do Pet,
+caso necessário, clica no ícone. Grupo de procedimentos. Seleciona consulta. Procedimento.
+Selecionar solicitação de autorização. Importante saber que para cada cirurgia no mesmo Pet,
+uma solicitação. Se for solicitar outra, selecionar solicitação de autorização 2. Adiciona salvar.
+Na relação de atendimento, selecionar a cirurgia desejada e clicar em ações. Solicitar autorização.
+Os campos são preenchidos automaticamente. Grupo de procedimentos. Selecionar cirurgia geral ou
+específica, como o oculares, hortopéticas ou tratamento anontológico. Vamos selecionar cirurgia
+geral. Procedimento castração. Em arquivo, inclui o arquivo em JPEG ou o PDF dos resultados de
+exame ou imagem. Coloca o peso. Salvar. Procedimento cadastrado com sucesso. Solicita o procedimento
+castração de macho. Situação pendente. No dia da cirurgia, após a central já ter autorizado no
+sistema, estar continuidade seguindo o mesmo processo da segunda etapa do lançamento de
+procedimentos. Menú, prestador de serviço, realizar atendimento.
