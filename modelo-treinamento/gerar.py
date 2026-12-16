@@ -263,6 +263,7 @@ def gerar_tela(cfg):
         t, d = m["t"], m["d"]
         if m["tipo"] == "seta":
             gap = 92 * s
+        gap += m.get("afastar", 0)  # px da fonte: afasta o rótulo para não tampar o texto clicado
         if lado == "r":
             pos = f"left:{gap:.2f}px; top:{-fs:.2f}px; width:1000px; text-align:left;"
             dx, dy = -14 * s, 0

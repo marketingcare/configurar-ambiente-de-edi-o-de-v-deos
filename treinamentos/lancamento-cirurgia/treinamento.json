@@ -262,7 +262,8 @@
       "y": 368,
       "tipo": "clique",
       "texto": "001 - Consultas",
-      "lado": "r"
+      "lado": "r",
+      "afastar": 40
     },
     {
       "t": 36.0,
@@ -352,7 +353,8 @@
       "y": 203,
       "tipo": "clique",
       "texto": "008 - Cirurgias (geral)",
-      "lado": "r"
+      "lado": "r",
+      "afastar": 80
     },
     {
       "t": 80.4,
@@ -370,7 +372,7 @@
       "y": 389,
       "tipo": "clique",
       "texto": "Castração",
-      "lado": "r"
+      "lado": "l"
     },
     {
       "t": 84.6,
