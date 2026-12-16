@@ -1,0 +1,18 @@
+start	end	text
+0	4700	Treinamento de recebimento de solicitação de exames pelas clínicas
+4700	7720	Primeiro passo, login sem a
+7720	12540	Importante lembrar que login utilizado é login de laboratório
+12540	16780	E nesse campo, os símbolos que aparecem na tela
+25580	28380	Agora, vamos para o passo a passo
+28380	33400	Menú, Exames de laboratoriais, Realizar exames
+33400	37460	O campo de laboratório é preenchido automaticamente
+37460	40740	E esses campos podem deixar em branco
+40740	43920	Incluir períodos desejados, Pesquisar
+45480	51800	Na relação de exames, clique nesse ícone para a solicitação que está aguardando
+57320	61480	Esses campos são preenchidos automaticamente
+61480	70960	Na relação de procedimentos, clique nesses ícones e salva
+72500	75320	Agora, vamos realizar
+75320	80660	Menú, Exames de laboratoriais, Realizar exames
+81320	86460	O exame já encontra-se na relação como solicitação recebida
+86460	90160	Clica nesse ícone após a conclusão do exame
+90160	94020	Marca como concluído, Salva

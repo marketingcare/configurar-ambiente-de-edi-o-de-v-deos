@@ -1,0 +1,17 @@
+Treinamento de recebimento de solicitação de exames pelas clínicas
+Primeiro passo, login sem a
+Importante lembrar que login utilizado é login de laboratório
+E nesse campo, os símbolos que aparecem na tela
+Agora, vamos para o passo a passo
+Menú, Exames de laboratoriais, Realizar exames
+O campo de laboratório é preenchido automaticamente
+E esses campos podem deixar em branco
+Incluir períodos desejados, Pesquisar
+Na relação de exames, clique nesse ícone para a solicitação que está aguardando
+Esses campos são preenchidos automaticamente
+Na relação de procedimentos, clique nesses ícones e salva
+Agora, vamos realizar
+Menú, Exames de laboratoriais, Realizar exames
+O exame já encontra-se na relação como solicitação recebida
+Clica nesse ícone após a conclusão do exame
+Marca como concluído, Salva

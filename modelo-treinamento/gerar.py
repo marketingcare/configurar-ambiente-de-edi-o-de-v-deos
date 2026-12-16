@@ -384,7 +384,7 @@ def gerar_tela(cfg):
     .mk {{ position: absolute; width: 0; height: 0; }}
     .ring, .ripple, .dot, .ok {{ position: absolute; border-radius: 50%; }}
     .ring {{ background: rgba(34,191,196,.10); }}
-    .ok {{ display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; }}
+    .ok {{ display: flex; align-items: center; justify-content: center; color: {NAVY}; font-weight: 800; }}
     .arrow {{ position: absolute; }}
     .lbl {{ position: absolute; white-space: nowrap; }}
     .pill {{ display: inline-block; background: rgba(6,42,51,.94); color: #fff; font-weight: 700; line-height: 1.25; }}
