@@ -1,0 +1,124 @@
+1
+00:00:01,160 --> 00:00:06,760
+Vamos dar início ao treinamento de lançamento de procedimentos no sistema
+
+2
+00:00:06,760 --> 00:00:16,040
+carry. Primeiro passo, inicia o login senha da sua clínica e nesse campo os símbolos que aparecem na tela.
+
+3
+00:00:22,680 --> 00:00:30,780
+Essa é a sua tela inicial. Aqui você encontra o resumo dos valores, atendimentos e a autorização
+
+4
+00:00:30,780 --> 00:00:38,820
+de cirurgias. O lançamento de procedimentos é feito em 2 etapas. Preparar atendimento e
+
+5
+00:00:38,820 --> 00:00:47,900
+realizar atendimento. Agora vamos para o passo a passo. Prestador de serviço, preparar
+
+6
+00:00:47,900 --> 00:00:59,360
+atendimento e novo atendimento. Esses campos são preenchidos automaticamente. Aqui pode ser
+
+7
+00:00:59,360 --> 00:01:07,840
+o nome do PET ou código da carteirinha. Para visualizar as informações do PET, clica nesse
+
+8
+00:01:07,840 --> 00:01:21,180
+ícone. Vamos agora iniciar os procedimentos. Grupo de procedimentos, consulta, procedimento,
+
+9
+00:01:24,020 --> 00:01:37,680
+adiciona, ele já entra no carrinho. Novamente, grupo de procedimentos, procedimento, adiciona,
+
+10
+00:01:39,000 --> 00:01:45,560
+observe que não entrou no carrinho. Quando isso acontecer, uma mensagem vai aparecer no canto
+
+11
+00:01:45,560 --> 00:01:53,280
+superior da tela. Nesse caso, o procedimento encontra-se em carência. Após inclusão de
+
+12
+00:01:53,280 --> 00:02:01,620
+todos os procedimentos, salvar. Aqui você pode visualizar todos os procedimentos lançados
+
+13
+00:02:01,620 --> 00:02:12,480
+no dia. Nessa etapa, é possível ainda lançar mais procedimentos. Ações, alterar e segue
+
+14
+00:02:12,480 --> 00:02:33,680
+no mesmo processo anterior. Salvar. Realizar atendimento. Agora, vamos para o passo a
+
+15
+00:02:33,680 --> 00:02:43,160
+passo. Presta do serviço, realizar atendimento. Na relação de atendimentos, estão os procedimentos
+
+16
+00:02:43,160 --> 00:02:53,360
+a serem realizados. Seleciona o atendimento desejado e clique em atender. Os campos são
+
+17
+00:02:53,360 --> 00:03:02,920
+preenchidos automaticamente. Do lado esquerdo, os dados da sua clínica e do direito do PET. Nessa etapa,
+
+18
+00:03:02,920 --> 00:03:10,760
+ainda é possível incluir mais procedimentos. Também seguindo o mesmo processo. Grupo de
+
+19
+00:03:10,760 --> 00:03:23,880
+procedimentos, procedimento, adicionar. Também é possível excluir procedimentos clicando no
+
+20
+00:03:23,880 --> 00:03:40,920
+ícone. Peso e anamineses são itens obrigatórios. Salva.
+
+21
+00:03:48,340 --> 00:04:06,780
+Guia. A guia contém as informações do atendimento realizado. Cancelar atendimento. Agora, vamos para
+
+22
+00:04:06,780 --> 00:04:13,800
+o passo a passo. Antes de iniciar, é muito importante saber que os cancelamentos de procedimentos
+
+23
+00:04:13,800 --> 00:04:21,780
+só são possíveis na etapa de aguardando atendimento. Caso, já tenha lançado no sistema
+
+24
+00:04:21,780 --> 00:04:28,680
+a realização do atendimento e gerado a guia, entrar em contato com a central informando
+
+25
+00:04:28,680 --> 00:04:43,380
+o número da guia. Vamos para o passo a passo. Presta a dor de serviço. Cancelar atendimento. Na relação
+
+26
+00:04:43,380 --> 00:04:53,320
+de atendimento, selecione o procedimento desejado e clicar no ícone. Esses campos são preenchidos
+
+27
+00:04:53,320 --> 00:05:06,920
+automaticamente. Inclui a justificativa e salvar. Caso, sejam cancelamente de dias anteriores, seleciona o
+
+28
+00:05:06,920 --> 00:05:29,180
+período e clique em pesquisar, seguindo o mesmo passo. Justifica. Salva.
+
+29
+00:05:38,040 --> 00:05:49,180
+No menu, em prestador de serviços, você pode visualizar relatórios de atendimento, tanto no botão
+
+30
+00:05:49,180 --> 00:06:06,900
+de relatório de procedimento quanto em relatório de atendimento sintético. Basta selecionar o
+
+31
+00:06:09,280 --> 00:06:10,680
+atendimento.
+

@@ -13,6 +13,7 @@ import sys
 
 W, H = 1920, 1080
 CARD_X, CARD_Y, CARD_W = 120, 160, 1680
+CARD_H_MAX = 886  # altura máxima do cartão (barra de progresso ainda cabe embaixo)
 INTRO, OUTRO = 6.0, 7.0
 TEAL, CORAL, NAVY = "#22BFC4", "#F07872", "#062A33"
 CORAL_ESCURO = "#C9504A"  # fundo de selos com texto branco (contraste AA)
@@ -223,8 +224,10 @@ def gerar_encerramento(cfg):
 def gerar_tela(cfg):
     fw, fh = cfg["fonte_largura"], cfg["fonte_altura"]
     dur = cfg["duracao_tela"]
-    k = CARD_W / fw  # escala da tela-fonte para o cartão
+    k = min(CARD_W / fw, CARD_H_MAX / fh)  # escala da tela-fonte para o cartão (cabe em qualquer proporção)
+    card_w = round(fw * k)
     card_h = round(fh * k)
+    card_x = round((W - card_w) / 2)
     zooms = cfg["zooms"]
     passos = cfg["passos"]
     faixa = cfg.get("faixa_legenda", 0)  # altura (px da fonte) da legenda gravada no rodapé
@@ -387,19 +390,19 @@ def gerar_tela(cfg):
 
     # marcas de progresso por passo
     ticks = "".join(
-        f'<div class="tick" style="left:{p["t"] / dur * CARD_W:.1f}px"></div>' for p in passos[1:]
+        f'<div class="tick" style="left:{p["t"] / dur * card_w:.1f}px"></div>' for p in passos[1:]
     )
 
     return f"""<template>
   <style>
     #root {{ position: absolute; inset: 0; font-family: "Poppins", sans-serif; color: #fff; }}
-    #card {{ position: absolute; left: {CARD_X}px; top: {CARD_Y}px; width: {CARD_W}px; height: {card_h}px; }}
+    #card {{ position: absolute; left: {card_x}px; top: {CARD_Y}px; width: {card_w}px; height: {card_h}px; }}
     #card-in {{ position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: #fff;
       box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 3px rgba(34,191,196,.55); }}
     #stage {{ position: absolute; left: 0; top: 0; width: {fw}px; height: {fh}px; transform-origin: 0 0; transform: scale({k:.6f}); }}
     #cam {{ position: absolute; left: 0; top: 0; width: {fw}px; height: {fh}px; }}
     #tela-video {{ position: absolute; left: 0; top: 0; width: {fw}px; height: {fh}px; object-fit: fill; }}
-    #faixa {{ position: absolute; left: 0; bottom: 0; width: {CARD_W}px; height: {faixa * k:.2f}px; overflow: hidden; opacity: 0;
+    #faixa {{ position: absolute; left: 0; bottom: 0; width: {card_w}px; height: {faixa * k:.2f}px; overflow: hidden; opacity: 0;
       border-top: 3px solid rgba(34,191,196,.85); box-shadow: 0 -10px 24px rgba(0,0,0,.25); }}
     #faixa-video {{ position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; }}
     .mk {{ position: absolute; width: 0; height: 0; }}
@@ -420,7 +423,7 @@ def gerar_tela(cfg):
     .av-chip {{ display: inline-block; font-size: 28px; font-weight: 800; letter-spacing: .12em; background: {CORAL_ESCURO}; padding: 8px 18px; border-radius: 999px; margin-bottom: 16px; }}
     .av-l {{ font-size: 34px; font-weight: 500; line-height: 1.4; }}
     .av-l b {{ color: {TEAL}; font-weight: 800; }}
-    #prog {{ position: absolute; left: {CARD_X}px; top: {CARD_Y + card_h + 14}px; width: {CARD_W}px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); }}
+    #prog {{ position: absolute; left: {card_x}px; top: {CARD_Y + card_h + 14}px; width: {card_w}px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); }}
     #prog-bar {{ position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 3px; background: {TEAL}; transform-origin: 0 50%; }}
     .tick {{ position: absolute; top: -3px; width: 4px; height: 12px; border-radius: 2px; background: {CORAL}; }}
   </style>

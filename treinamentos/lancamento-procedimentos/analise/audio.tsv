@@ -1,0 +1,32 @@
+start	end	text
+1160	6760	Vamos dar início ao treinamento de lançamento de procedimentos no sistema
+6760	16040	carry. Primeiro passo, inicia o login senha da sua clínica e nesse campo os símbolos que aparecem na tela.
+22680	30780	Essa é a sua tela inicial. Aqui você encontra o resumo dos valores, atendimentos e a autorização
+30780	38820	de cirurgias. O lançamento de procedimentos é feito em 2 etapas. Preparar atendimento e
+38820	47900	realizar atendimento. Agora vamos para o passo a passo. Prestador de serviço, preparar
+47900	58820	atendimento e novo atendimento. Esses campos são preenchidos automaticamente. Aqui pode ser
+59360	67840	o nome do PET ou código da carteirinha. Para visualizar as informações do PET, clica nesse
+67840	81180	ícone. Vamos agora iniciar os procedimentos. Grupo de procedimentos, consulta, procedimento,
+84020	97680	adiciona, ele já entra no carrinho. Novamente, grupo de procedimentos, procedimento, adiciona,
+99000	105180	observe que não entrou no carrinho. Quando isso acontecer, uma mensagem vai aparecer no canto
+105560	113280	superior da tela. Nesse caso, o procedimento encontra-se em carência. Após inclusão de
+113280	121620	todos os procedimentos, salvar. Aqui você pode visualizar todos os procedimentos lançados
+121620	132480	no dia. Nessa etapa, é possível ainda lançar mais procedimentos. Ações, alterar e segue
+132480	153680	no mesmo processo anterior. Salvar. Realizar atendimento. Agora, vamos para o passo a
+153680	163160	passo. Presta do serviço, realizar atendimento. Na relação de atendimentos, estão os procedimentos
+163160	173360	a serem realizados. Seleciona o atendimento desejado e clique em atender. Os campos são
+173360	182920	preenchidos automaticamente. Do lado esquerdo, os dados da sua clínica e do direito do PET. Nessa etapa,
+182920	190760	ainda é possível incluir mais procedimentos. Também seguindo o mesmo processo. Grupo de
+190760	203880	procedimentos, procedimento, adicionar. Também é possível excluir procedimentos clicando no
+203880	220920	ícone. Peso e anamineses são itens obrigatórios. Salva.
+228340	246780	Guia. A guia contém as informações do atendimento realizado. Cancelar atendimento. Agora, vamos para
+246780	253800	o passo a passo. Antes de iniciar, é muito importante saber que os cancelamentos de procedimentos
+253800	261780	só são possíveis na etapa de aguardando atendimento. Caso, já tenha lançado no sistema
+261780	268680	a realização do atendimento e gerado a guia, entrar em contato com a central informando
+268680	283380	o número da guia. Vamos para o passo a passo. Presta a dor de serviço. Cancelar atendimento. Na relação
+283380	293320	de atendimento, selecione o procedimento desejado e clicar no ícone. Esses campos são preenchidos
+293320	306920	automaticamente. Inclui a justificativa e salvar. Caso, sejam cancelamente de dias anteriores, seleciona o
+306920	329180	período e clique em pesquisar, seguindo o mesmo passo. Justifica. Salva.
+338040	349180	No menu, em prestador de serviços, você pode visualizar relatórios de atendimento, tanto no botão
+349180	366900	de relatório de procedimento quanto em relatório de atendimento sintético. Basta selecionar o
+369280	370680	atendimento.

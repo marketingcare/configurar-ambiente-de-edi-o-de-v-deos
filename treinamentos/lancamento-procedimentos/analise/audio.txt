@@ -1,0 +1,31 @@
+Vamos dar início ao treinamento de lançamento de procedimentos no sistema
+carry. Primeiro passo, inicia o login senha da sua clínica e nesse campo os símbolos que aparecem na tela.
+Essa é a sua tela inicial. Aqui você encontra o resumo dos valores, atendimentos e a autorização
+de cirurgias. O lançamento de procedimentos é feito em 2 etapas. Preparar atendimento e
+realizar atendimento. Agora vamos para o passo a passo. Prestador de serviço, preparar
+atendimento e novo atendimento. Esses campos são preenchidos automaticamente. Aqui pode ser
+o nome do PET ou código da carteirinha. Para visualizar as informações do PET, clica nesse
+ícone. Vamos agora iniciar os procedimentos. Grupo de procedimentos, consulta, procedimento,
+adiciona, ele já entra no carrinho. Novamente, grupo de procedimentos, procedimento, adiciona,
+observe que não entrou no carrinho. Quando isso acontecer, uma mensagem vai aparecer no canto
+superior da tela. Nesse caso, o procedimento encontra-se em carência. Após inclusão de
+todos os procedimentos, salvar. Aqui você pode visualizar todos os procedimentos lançados
+no dia. Nessa etapa, é possível ainda lançar mais procedimentos. Ações, alterar e segue
+no mesmo processo anterior. Salvar. Realizar atendimento. Agora, vamos para o passo a
+passo. Presta do serviço, realizar atendimento. Na relação de atendimentos, estão os procedimentos
+a serem realizados. Seleciona o atendimento desejado e clique em atender. Os campos são
+preenchidos automaticamente. Do lado esquerdo, os dados da sua clínica e do direito do PET. Nessa etapa,
+ainda é possível incluir mais procedimentos. Também seguindo o mesmo processo. Grupo de
+procedimentos, procedimento, adicionar. Também é possível excluir procedimentos clicando no
+ícone. Peso e anamineses são itens obrigatórios. Salva.
+Guia. A guia contém as informações do atendimento realizado. Cancelar atendimento. Agora, vamos para
+o passo a passo. Antes de iniciar, é muito importante saber que os cancelamentos de procedimentos
+só são possíveis na etapa de aguardando atendimento. Caso, já tenha lançado no sistema
+a realização do atendimento e gerado a guia, entrar em contato com a central informando
+o número da guia. Vamos para o passo a passo. Presta a dor de serviço. Cancelar atendimento. Na relação
+de atendimento, selecione o procedimento desejado e clicar no ícone. Esses campos são preenchidos
+automaticamente. Inclui a justificativa e salvar. Caso, sejam cancelamente de dias anteriores, seleciona o
+período e clique em pesquisar, seguindo o mesmo passo. Justifica. Salva.
+No menu, em prestador de serviços, você pode visualizar relatórios de atendimento, tanto no botão
+de relatório de procedimento quanto em relatório de atendimento sintético. Basta selecionar o
+atendimento.
