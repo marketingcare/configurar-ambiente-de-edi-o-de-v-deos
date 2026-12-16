@@ -4,7 +4,7 @@
 Uso: python3 gerar.py <treinamento.json> <pasta-do-projeto-hyperframes>
 
 O projeto precisa ter em assets/: gsap.min.js, logo-care-recortada.png, o vídeo-base
-(campo "video") e sfx/ com whoosh.mp3, click-soft.mp3, pop.mp3, sparkle.mp3, impact-bass-1.mp3.
+(campo "video") e sfx/ com clique-mouse.mp3 e pop-sutil.mp3 (CC0, @fastmotion/sfx).
 """
 import html
 import json
@@ -54,7 +54,9 @@ def gerar_index(cfg, dur_tela):
     t_out = INTRO + dur_tela
     sons = []
 
-    durs = {"whoosh.mp3": 0.57, "click-soft.mp3": 0.36, "pop.mp3": 0.72, "sparkle.mp3": 1.8, "impact-bass-1.mp3": 2.1}
+    # Sons sutis e exclusivos dos treinamentos (CC0, ver assets/sfx/CREDITOS.md): só clique de mouse e pop.
+    CLIQUE, POP = "clique-mouse.mp3", "pop-sutil.mp3"
+    durs = {CLIQUE: 0.12, POP: 0.072}
 
     faixas = []  # fim do último som em cada faixa (evita sobreposição na mesma faixa do Studio)
 
@@ -73,25 +75,21 @@ def gerar_index(cfg, dur_tela):
         )
 
     # abertura
-    som("s-ab-whoosh", "whoosh.mp3", 0.15, 0.3)
-    som("s-ab-pop", "pop.mp3", 0.55, 0.28)
-    som("s-ab-click", "click-soft.mp3", 1.25, 0.3)
-    som("s-tela-whoosh", "whoosh.mp3", t_tela - 0.05, 0.28)
+    som("s-ab-pop", POP, 0.4, 0.3)  # logo
+    som("s-ab-pop2", POP, 0.95, 0.25)  # título
     # passos
     for i, p in enumerate(cfg["passos"][1:], 1):
-        som(f"s-passo{i}", "whoosh.mp3", t_tela + p["t"], 0.22)
-    # marcas
+        som(f"s-passo{i}", POP, t_tela + p["t"], 0.22)
+    # marcas: clique de mouse nos cliques, pop nas setas e confirmações
     for i, m in enumerate(cfg["marcas"], 1):
-        if m["tipo"] == "ok":
-            som(f"s-m{i}", "pop.mp3", t_tela + m["t"], 0.28)
-            som(f"s-m{i}b", "sparkle.mp3", t_tela + m["t"] + 0.05, 0.08)
+        if m["tipo"] == "clique":
+            som(f"s-m{i}", CLIQUE, t_tela + m["t"], 0.45)
         else:
-            som(f"s-m{i}", "click-soft.mp3", t_tela + m["t"], 0.3)
+            som(f"s-m{i}", POP, t_tela + m["t"], 0.3)
     for i, a in enumerate(cfg["avisos"], 1):
-        som(f"s-av{i}", "pop.mp3", t_tela + a["t"], 0.25)
+        som(f"s-av{i}", POP, t_tela + a["t"], 0.3)
     # encerramento
-    som("s-enc-whoosh", "whoosh.mp3", t_out, 0.28)
-    som("s-enc-impact", "impact-bass-1.mp3", t_out + 4.2, 0.28)
+    som("s-enc-pop", POP, t_out + 4.2, 0.3)
 
     sons_html = "\n".join(sons)
     return f"""<!doctype html>
