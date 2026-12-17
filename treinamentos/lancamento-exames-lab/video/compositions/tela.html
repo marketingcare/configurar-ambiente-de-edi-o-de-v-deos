@@ -1,0 +1,167 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Poppins", sans-serif; color: #fff; }
+    #card { position: absolute; left: 120px; top: 160px; width: 1680px; height: 883px; }
+    #card-in { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: #fff;
+      box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 3px rgba(34,191,196,.55); }
+    #stage { position: absolute; left: 0; top: 0; width: 852px; height: 448px; transform-origin: 0 0; transform: scale(1.971831); }
+    #cam { position: absolute; left: 0; top: 0; width: 852px; height: 448px; }
+    #tela-video { position: absolute; left: 0; top: 0; width: 852px; height: 448px; object-fit: fill; }
+    #faixa { position: absolute; left: 0; bottom: 0; width: 1680px; height: 141.97px; overflow: hidden; opacity: 0;
+      border-top: 3px solid rgba(34,191,196,.85); box-shadow: 0 -10px 24px rgba(0,0,0,.25); }
+    #faixa-video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; }
+    .mk { position: absolute; width: 0; height: 0; }
+    .ring, .ripple, .dot, .ok { position: absolute; border-radius: 50%; }
+    .ring { background: rgba(34,191,196,.10); }
+    .ok { display: flex; align-items: center; justify-content: center; color: #062A33; font-weight: 800; }
+    .arrow { position: absolute; }
+    .lbl { position: absolute; white-space: nowrap; }
+    .pill { display: inline-block; background: rgba(6,42,51,.94); color: #fff; font-weight: 700; line-height: 1.25; }
+    .cab { position: absolute; left: 120px; top: 44px; height: 80px; width: 1300px; }
+    .cab-in { display: flex; align-items: center; gap: 22px; height: 80px; }
+    .cab-chip { font-size: 28px; font-weight: 800; letter-spacing: .14em; background: #C9504A; color: #fff; padding: 10px 22px; border-radius: 999px; }
+    .cab-tit { font-size: 46px; font-weight: 700; letter-spacing: -.01em; }
+    #logo { position: absolute; right: 120px; top: 30px; height: 104px; width: auto; }
+    .av { position: absolute; left: 170px; top: 200px; width: 900px; }
+    .av-in { background: rgba(6,42,51,.95); border: 3px solid #F07872; border-radius: 26px; padding: 30px 38px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+    .av-chip { display: inline-block; font-size: 28px; font-weight: 800; letter-spacing: .12em; background: #C9504A; padding: 8px 18px; border-radius: 999px; margin-bottom: 16px; }
+    .av-l { font-size: 34px; font-weight: 500; line-height: 1.4; }
+    .av-l b { color: #22BFC4; font-weight: 800; }
+    #prog { position: absolute; left: 120px; top: 1057px; width: 1680px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); }
+    #prog-bar { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 3px; background: #22BFC4; transform-origin: 0 50%; }
+    .tick { position: absolute; top: -3px; width: 4px; height: 12px; border-radius: 2px; background: #F07872; }
+  </style>
+  <div id="root" data-composition-id="tela" data-width="1920" data-height="1080">
+    <img id="logo" src="assets/logo-care-recortada.png" alt="CARE" />
+    <div id="cab0" class="clip cab" data-start="0.0" data-duration="16.90" data-track-index="2"><div class="cab-in" id="cab0-in"><span class="cab-chip">TREINAMENTO</span><span class="cab-tit">Lançamento de Exames Laboratoriais</span></div></div><div id="cab1" class="clip cab" data-start="16.9" data-duration="13.50" data-track-index="2"><div class="cab-in" id="cab1-in"><span class="cab-chip">PASSO 1</span><span class="cab-tit">Abrir Solicitar Exames</span></div></div><div id="cab2" class="clip cab" data-start="30.4" data-duration="11.60" data-track-index="2"><div class="cab-in" id="cab2-in"><span class="cab-chip">PASSO 2</span><span class="cab-tit">Escolher laboratório e pet</span></div></div><div id="cab3" class="clip cab" data-start="42.0" data-duration="8.50" data-track-index="2"><div class="cab-in" id="cab3-in"><span class="cab-chip">PASSO 3</span><span class="cab-tit">Material e veterinário</span></div></div><div id="cab4" class="clip cab" data-start="50.5" data-duration="13.80" data-track-index="2"><div class="cab-in" id="cab4-in"><span class="cab-chip">PASSO 4</span><span class="cab-tit">Escolher os exames e salvar</span></div></div><div id="cab5" class="clip cab" data-start="64.3" data-duration="5.40" data-track-index="2"><div class="cab-in" id="cab5-in"><span class="cab-chip">PRÓXIMA ETAPA</span><span class="cab-tit">Feita pelo laboratório</span></div></div>
+    <div id="card"><div id="card-in"><div id="stage"><div id="cam">
+      <video id="tela-video" class="clip" src="assets/tela.mp4" data-start="0" data-duration="69.7" data-track-index="0" playsinline data-has-audio="true" data-volume="1"></video>
+      <div id="mk1" class="clip mk" data-start="25.1" data-duration="1.6" data-track-index="3" data-layout-allow-overlap style="left:55px; top:167px;"><div class="ring" id="mk1-ring" style="left:-10.78px; top:-10.78px; width:21.55px; height:21.55px; border:1.27px solid #22BFC4; box-shadow:0 0 4.44px #22BFC4, inset 0 0 3.17px #22BFC466;"></div><div class="ripple" id="mk1-rip" style="left:-10.78px; top:-10.78px; width:21.55px; height:21.55px; border:0.89px solid #22BFC4;"></div><div class="lbl" id="mk1-lbl" style="left:14.58px; top:-9.51px; width:1000px; text-align:left;"><span class="pill" style="font-size:9.51px; padding:2.54px 5.71px; border-radius:12.68px; border:0.95px solid #22BFC4; box-shadow:0 1.90px 5.71px rgba(0,0,0,.35);">Exames Laboratoriais</span></div></div><div id="mk2" class="clip mk" data-start="27.4" data-duration="1.8" data-track-index="3" data-layout-allow-overlap style="left:65px; top:190px;"><div class="ring" id="mk2-ring" style="left:-10.78px; top:-10.78px; width:21.55px; height:21.55px; border:1.27px solid #22BFC4; box-shadow:0 0 4.44px #22BFC4, inset 0 0 3.17px #22BFC466;"></div><div class="ripple" id="mk2-rip" style="left:-10.78px; top:-10.78px; width:21.55px; height:21.55px; border:0.89px solid #22BFC4;"></div><div class="lbl" id="mk2-lbl" style="left:14.58px; top:-9.51px; width:1000px; text-align:left;"><span class="pill" style="font-size:9.51px; padding:2.54px 5.71px; border-radius:12.68px; border:0.95px solid #22BFC4; box-shadow:0 1.90px 5.71px rgba(0,0,0,.35);">Solicitar Exames pelo Plano</span></div></div><div id="mk3" class="clip mk" data-start="30.6" data-duration="1.6" data-track-index="3" data-layout-allow-overlap style="left:310px; top:181px;"><div class="ring" id="mk3-ring" style="left:-13.26px; top:-13.26px; width:26.53px; height:26.53px; border:1.56px solid #22BFC4; box-shadow:0 0 5.46px #22BFC4, inset 0 0 3.90px #22BFC466;"></div><div class="ripple" id="mk3-rip" style="left:-13.26px; top:-13.26px; width:26.53px; height:26.53px; border:1.09px solid #22BFC4;"></div><div class="lbl" id="mk3-lbl" style="left:-500px; bottom:17.95px; width:1000px; text-align:center;"><span class="pill" style="font-size:11.70px; padding:3.12px 7.02px; border-radius:15.60px; border:1.17px solid #22BFC4; box-shadow:0 2.34px 7.02px rgba(0,0,0,.35);">Laboratório</span></div></div><div id="mk4" class="clip mk" data-start="33.7" data-duration="1.4" data-track-index="3" data-layout-allow-overlap style="left:645px; top:179px;"><div class="ring" id="mk4-ring" style="left:-13.26px; top:-13.26px; width:26.53px; height:26.53px; border:1.56px solid #22BFC4; box-shadow:0 0 5.46px #22BFC4, inset 0 0 3.90px #22BFC466;"></div><div class="ripple" id="mk4-rip" style="left:-13.26px; top:-13.26px; width:26.53px; height:26.53px; border:1.09px solid #22BFC4;"></div><div class="lbl" id="mk4-lbl" style="left:-500px; bottom:17.95px; width:1000px; text-align:center;"><span class="pill" style="font-size:11.70px; padding:3.12px 7.02px; border-radius:15.60px; border:1.17px solid #22BFC4; box-shadow:0 2.34px 7.02px rgba(0,0,0,.35);">Pet</span></div></div><div id="mk5" class="clip mk" data-start="34.8" data-duration="3.0" data-track-index="3" data-layout-allow-overlap style="left:490px; top:200px;"><div class="arrow" id="mk5-arr" style="right:4.68px; top:-4.68px;"><svg width="27.31" height="9.36" viewBox="0 0 70 24" style="display:block; transform:rotate(0deg); overflow:visible"><path d="M2 12 H56" stroke="#22BFC4" stroke-width="6" stroke-linecap="round"/><path d="M48 2 L68 12 L48 22 Z" fill="#22BFC4"/></svg></div><div class="dot" id="mk5-dot" style="left:-3.51px; top:-3.51px; width:7.02px; height:7.02px; background:#22BFC4; box-shadow:0 0 6.24px #22BFC4;"></div><div class="lbl" id="mk5-lbl" style="right:35.89px; top:-11.70px; width:1000px; text-align:right;"><span class="pill" style="font-size:11.70px; padding:3.12px 7.02px; border-radius:15.60px; border:1.17px solid #22BFC4; box-shadow:0 2.34px 7.02px rgba(0,0,0,.35);">Nome do pet ou nº da carteirinha</span></div></div><div id="mk6" class="clip mk" data-start="37.9" data-duration="1.3" data-track-index="3" data-layout-allow-overlap style="left:500px; top:286px;"><div class="ring" id="mk6-ring" style="left:-13.26px; top:-13.26px; width:26.53px; height:26.53px; border:1.56px solid #22BFC4; box-shadow:0 0 5.46px #22BFC4, inset 0 0 3.90px #22BFC466;"></div><div class="ripple" id="mk6-rip" style="left:-13.26px; top:-13.26px; width:26.53px; height:26.53px; border:1.09px solid #22BFC4;"></div><div class="lbl" id="mk6-lbl" style="right:17.95px; top:-11.70px; width:1000px; text-align:right;"><span class="pill" style="font-size:11.70px; padding:3.12px 7.02px; border-radius:15.60px; border:1.17px solid #22BFC4; box-shadow:0 2.34px 7.02px rgba(0,0,0,.35);">Escolha o pet</span></div></div><div id="mk7" class="clip mk" data-start="39.3" data-duration="2.4" data-track-index="3" data-layout-allow-overlap style="left:310px; top:230px;"><div class="ok" id="mk7-ok" style="left:-11.70px; top:-11.70px; width:23.41px; height:23.41px; background:#22BFC4; font-size:14.04px; box-shadow:0 0 7.80px #22BFC4;">✓</div><div class="lbl" id="mk7-lbl" style="left:-500px; bottom:16.38px; width:1000px; text-align:center;"><span class="pill" style="font-size:11.70px; padding:3.12px 7.02px; border-radius:15.60px; border:1.17px solid #22BFC4; box-shadow:0 2.34px 7.02px rgba(0,0,0,.35);">Preenchido automaticamente</span></div></div><div id="mk8" class="clip mk" data-start="42.0" data-duration="1.4" data-track-index="3" data-layout-allow-overlap style="left:645px; top:220px;"><div class="ring" id="mk8-ring" style="left:-13.26px; top:-13.26px; width:26.53px; height:26.53px; border:1.56px solid #22BFC4; box-shadow:0 0 5.46px #22BFC4, inset 0 0 3.90px #22BFC466;"></div><div class="ripple" id="mk8-rip" style="left:-13.26px; top:-13.26px; width:26.53px; height:26.53px; border:1.09px solid #22BFC4;"></div><div class="lbl" id="mk8-lbl" style="left:-500px; bottom:17.95px; width:1000px; text-align:center;"><span class="pill" style="font-size:11.70px; padding:3.12px 7.02px; border-radius:15.60px; border:1.17px solid #22BFC4; box-shadow:0 2.34px 7.02px rgba(0,0,0,.35);">Material Enviado (lupa)</span></div></div><div id="mk9" class="clip mk" data-start="43.4" data-duration="1.2" data-track-index="3" data-layout-allow-overlap style="left:505px; top:303px;"><div class="ring" id="mk9-ring" style="left:-13.26px; top:-13.26px; width:26.53px; height:26.53px; border:1.56px solid #22BFC4; box-shadow:0 0 5.46px #22BFC4, inset 0 0 3.90px #22BFC466;"></div><div class="ripple" id="mk9-rip" style="left:-13.26px; top:-13.26px; width:26.53px; height:26.53px; border:1.09px solid #22BFC4;"></div><div class="lbl" id="mk9-lbl" style="left:57.95px; top:-11.70px; width:1000px; text-align:left;"><span class="pill" style="font-size:11.70px; padding:3.12px 7.02px; border-radius:15.60px; border:1.17px solid #22BFC4; box-shadow:0 2.34px 7.02px rgba(0,0,0,.35);">Sangue</span></div></div><div id="mk10" class="clip mk" data-start="46.2" data-duration="2.4" data-track-index="3" data-layout-allow-overlap style="left:310px; top:270px;"><div class="arrow" id="mk10-arr" style="left:-13.65px; bottom:13.65px;"><svg width="27.31" height="9.36" viewBox="0 0 70 24" style="display:block; transform:rotate(90deg); overflow:visible"><path d="M2 12 H56" stroke="#22BFC4" stroke-width="6" stroke-linecap="round"/><path d="M48 2 L68 12 L48 22 Z" fill="#22BFC4"/></svg></div><div class="dot" id="mk10-dot" style="left:-3.51px; top:-3.51px; width:7.02px; height:7.02px; background:#22BFC4; box-shadow:0 0 6.24px #22BFC4;"></div><div class="lbl" id="mk10-lbl" style="left:-500px; bottom:35.89px; width:1000px; text-align:center;"><span class="pill" style="font-size:11.70px; padding:3.12px 7.02px; border-radius:15.60px; border:1.17px solid #22BFC4; box-shadow:0 2.34px 7.02px rgba(0,0,0,.35);">Veterinário que solicita</span></div></div><div id="mk11" class="clip mk" data-start="49.4" data-duration="1.6" data-track-index="3" data-layout-allow-overlap style="left:313px; top:322px;"><div class="arrow" id="mk11-arr" style="left:-13.65px; bottom:13.65px;"><svg width="27.31" height="9.36" viewBox="0 0 70 24" style="display:block; transform:rotate(90deg); overflow:visible"><path d="M2 12 H56" stroke="#22BFC4" stroke-width="6" stroke-linecap="round"/><path d="M48 2 L68 12 L48 22 Z" fill="#22BFC4"/></svg></div><div class="dot" id="mk11-dot" style="left:-3.51px; top:-3.51px; width:7.02px; height:7.02px; background:#22BFC4; box-shadow:0 0 6.24px #22BFC4;"></div><div class="lbl" id="mk11-lbl" style="left:-500px; bottom:35.89px; width:1000px; text-align:center;"><span class="pill" style="font-size:11.70px; padding:3.12px 7.02px; border-radius:15.60px; border:1.17px solid #22BFC4; box-shadow:0 2.34px 7.02px rgba(0,0,0,.35);">E-mail da clínica</span></div></div><div id="mk12" class="clip mk" data-start="52.0" data-duration="1.3" data-track-index="3" data-layout-allow-overlap style="left:480px; top:277px;"><div class="ring" id="mk12-ring" style="left:-13.26px; top:-13.26px; width:26.53px; height:26.53px; border:1.56px solid #22BFC4; box-shadow:0 0 5.46px #22BFC4, inset 0 0 3.90px #22BFC466;"></div><div class="ripple" id="mk12-rip" style="left:-13.26px; top:-13.26px; width:26.53px; height:26.53px; border:1.09px solid #22BFC4;"></div><div class="lbl" id="mk12-lbl" style="left:-500px; bottom:17.95px; width:1000px; text-align:center;"><span class="pill" style="font-size:11.70px; padding:3.12px 7.02px; border-radius:15.60px; border:1.17px solid #22BFC4; box-shadow:0 2.34px 7.02px rgba(0,0,0,.35);">Exames (lupa)</span></div></div><div id="mk13" class="clip mk" data-start="53.3" data-duration="1.2" data-track-index="3" data-layout-allow-overlap style="left:180px; top:360px;"><div class="ring" id="mk13-ring" style="left:-13.26px; top:-13.26px; width:26.53px; height:26.53px; border:1.56px solid #22BFC4; box-shadow:0 0 5.46px #22BFC4, inset 0 0 3.90px #22BFC466;"></div><div class="ripple" id="mk13-rip" style="left:-13.26px; top:-13.26px; width:26.53px; height:26.53px; border:1.09px solid #22BFC4;"></div><div class="lbl" id="mk13-lbl" style="left:57.95px; top:-11.70px; width:1000px; text-align:left;"><span class="pill" style="font-size:11.70px; padding:3.12px 7.02px; border-radius:15.60px; border:1.17px solid #22BFC4; box-shadow:0 2.34px 7.02px rgba(0,0,0,.35);">ALT (TGP)</span></div></div><div id="mk14" class="clip mk" data-start="58.0" data-duration="2.2" data-track-index="3" data-layout-allow-overlap style="left:480px; top:330px;"><div class="arrow" id="mk14-arr" style="left:-13.65px; bottom:13.65px;"><svg width="27.31" height="9.36" viewBox="0 0 70 24" style="display:block; transform:rotate(90deg); overflow:visible"><path d="M2 12 H56" stroke="#22BFC4" stroke-width="6" stroke-linecap="round"/><path d="M48 2 L68 12 L48 22 Z" fill="#22BFC4"/></svg></div><div class="dot" id="mk14-dot" style="left:-3.51px; top:-3.51px; width:7.02px; height:7.02px; background:#22BFC4; box-shadow:0 0 6.24px #22BFC4;"></div><div class="lbl" id="mk14-lbl" style="left:-500px; bottom:35.89px; width:1000px; text-align:center;"><span class="pill" style="font-size:11.70px; padding:3.12px 7.02px; border-radius:15.60px; border:1.17px solid #22BFC4; box-shadow:0 2.34px 7.02px rgba(0,0,0,.35);">Suspeita / observação</span></div></div><div id="mk15" class="clip mk" data-start="60.6" data-duration="1.6" data-track-index="3" data-layout-allow-overlap style="left:155px; top:430px;"><div class="ring" id="mk15-ring" style="left:-17.24px; top:-17.24px; width:34.49px; height:34.49px; border:2.03px solid #22BFC4; box-shadow:0 0 7.10px #22BFC4, inset 0 0 5.07px #22BFC466;"></div><div class="ripple" id="mk15-rip" style="left:-17.24px; top:-17.24px; width:34.49px; height:34.49px; border:1.42px solid #22BFC4;"></div><div class="lbl" id="mk15-lbl" style="left:-500px; bottom:23.33px; width:1000px; text-align:center;"><span class="pill" style="font-size:15.21px; padding:4.06px 9.13px; border-radius:20.29px; border:1.52px solid #22BFC4; box-shadow:0 3.04px 9.13px rgba(0,0,0,.35);">Salvar</span></div></div>
+    </div></div><div id="faixa"><video id="faixa-video" class="clip" src="assets/legenda.mp4" data-start="0" data-duration="69.7" data-track-index="1" playsinline muted data-has-audio="false" data-volume="0"></video></div></div></div>
+    <div id="prog"><div id="prog-bar"></div><div class="tick" style="left:407.3px"></div><div class="tick" style="left:732.7px"></div><div class="tick" style="left:1012.3px"></div><div class="tick" style="left:1217.2px"></div><div class="tick" style="left:1549.8px"></div></div>
+    <div id="av1" class="clip av" data-start="6.6" data-duration="9.6" data-track-index="4"><div class="av-in" id="av1-in"><div class="av-chip">⚠ DUAS ETAPAS</div><div class="av-l"><b>1.</b> A clínica solicita o exame ao laboratório.</div><div class="av-l"><b>2.</b> O laboratório recebe a solicitação.</div></div></div><div id="av2" class="clip av" data-start="64.6" data-duration="4.6" data-track-index="4"><div class="av-in" id="av2-in"><div class="av-chip">⚠ PRÓXIMA ETAPA</div><div class="av-l">A 2ª etapa é feita pelo <b>laboratório</b>.</div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#card", { opacity: 0, scale: 0.92, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0);
+    tl.fromTo("#logo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.2);
+    tl.fromTo("#prog-bar", { scaleX: 0 }, { scaleX: 1, duration: 69.7, ease: "none" }, 0);
+    tl.set("#cam", { x: 0, y: 0, scale: 1.0, transformOrigin: "0 0" }, 0);
+    tl.to("#cam", { x: 0, y: -84.0, scale: 1.6, duration: 0.8, ease: "power2.inOut" }, 23.50);
+    tl.to("#faixa", { opacity: 1, duration: 0.35, ease: "power2.out" }, 23.50);
+    tl.to("#cam", { x: 0, y: 0, scale: 1.0, duration: 0.8, ease: "power2.inOut" }, 29.50);
+    tl.to("#faixa", { opacity: 0, duration: 0.35, ease: "power2.in" }, 29.95);
+    tl.to("#cam", { x: -198.0, y: -98.0, scale: 1.3, duration: 0.8, ease: "power2.inOut" }, 30.40);
+    tl.to("#faixa", { opacity: 1, duration: 0.35, ease: "power2.out" }, 30.40);
+    tl.to("#cam", { x: -198.0, y: -112.8, scale: 1.3, duration: 0.8, ease: "power2.inOut" }, 41.50);
+    tl.to("#cam", { x: 0, y: 0, scale: 1.0, duration: 0.8, ease: "power2.inOut" }, 50.30);
+    tl.to("#faixa", { opacity: 0, duration: 0.35, ease: "power2.in" }, 50.75);
+    tl.to("#cam", { x: -198.0, y: -112.8, scale: 1.3, duration: 0.8, ease: "power2.inOut" }, 52.20);
+    tl.to("#faixa", { opacity: 1, duration: 0.35, ease: "power2.out" }, 52.20);
+    tl.to("#cam", { x: 0, y: 0, scale: 1.0, duration: 0.8, ease: "power2.inOut" }, 60.00);
+    tl.to("#faixa", { opacity: 0, duration: 0.35, ease: "power2.in" }, 60.45);
+    tl.fromTo("#cab0-in", { opacity: 0, x: -40, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.05);
+    tl.to("#cab0-in", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power2.in" }, 16.70);
+    tl.fromTo("#cab1-in", { opacity: 0, x: -40, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 16.95);
+    tl.to("#cab1-in", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power2.in" }, 30.20);
+    tl.fromTo("#cab2-in", { opacity: 0, x: -40, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 30.45);
+    tl.to("#cab2-in", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power2.in" }, 41.80);
+    tl.fromTo("#cab3-in", { opacity: 0, x: -40, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 42.05);
+    tl.to("#cab3-in", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power2.in" }, 50.30);
+    tl.fromTo("#cab4-in", { opacity: 0, x: -40, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 50.55);
+    tl.to("#cab4-in", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power2.in" }, 64.10);
+    tl.fromTo("#cab5-in", { opacity: 0, x: -40, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 64.35);
+    tl.fromTo("#mk1-ring", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 25.10);
+    tl.fromTo("#mk1-rip", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.3, duration: 0.7, ease: "power2.out", immediateRender: false }, 25.40);
+    tl.to("#mk1-ring", { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 26.50);
+    tl.fromTo("#mk1-lbl", { opacity: 0, x: -4.44, y: 0.00, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 25.20);
+    tl.to("#mk1-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 26.50);
+    tl.fromTo("#mk2-ring", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 27.40);
+    tl.fromTo("#mk2-rip", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.3, duration: 0.7, ease: "power2.out", immediateRender: false }, 27.70);
+    tl.fromTo("#mk2-rip", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.3, duration: 0.7, ease: "power2.out", immediateRender: false }, 28.45);
+    tl.to("#mk2-ring", { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 29.00);
+    tl.fromTo("#mk2-lbl", { opacity: 0, x: -4.44, y: 0.00, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 27.50);
+    tl.to("#mk2-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 29.00);
+    tl.fromTo("#mk3-ring", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 30.60);
+    tl.fromTo("#mk3-rip", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.3, duration: 0.7, ease: "power2.out", immediateRender: false }, 30.90);
+    tl.to("#mk3-ring", { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 32.00);
+    tl.fromTo("#mk3-lbl", { opacity: 0, x: 0.00, y: 5.46, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 30.70);
+    tl.to("#mk3-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 32.00);
+    tl.fromTo("#mk4-ring", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 33.70);
+    tl.fromTo("#mk4-rip", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.3, duration: 0.7, ease: "power2.out", immediateRender: false }, 34.00);
+    tl.to("#mk4-ring", { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 34.90);
+    tl.fromTo("#mk4-lbl", { opacity: 0, x: 0.00, y: 5.46, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 33.80);
+    tl.to("#mk4-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 34.90);
+    tl.fromTo("#mk5-dot", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 34.80);
+    tl.fromTo("#mk5-arr", { opacity: 0, x: -11.70, y: 0.00 }, { opacity: 1, x: 0, y: 0, duration: 0.4, ease: "expo.out" }, 34.80);
+    tl.to("#mk5-arr", { x: -3.90, y: 0.00, duration: 0.3, ease: "power2.out" }, 35.40);
+    tl.to("#mk5-arr", { x: 0, y: 0, duration: 0.35, ease: "power2.in" }, 35.70);
+    tl.to("#mk5-arr", { x: -3.90, y: 0.00, duration: 0.3, ease: "power2.out" }, 36.30);
+    tl.to("#mk5-arr", { x: 0, y: 0, duration: 0.35, ease: "power2.in" }, 36.60);
+    tl.to(["#mk5-arr", "#mk5-dot"], { opacity: 0, duration: 0.18, ease: "power2.in" }, 37.60);
+    tl.fromTo("#mk5-lbl", { opacity: 0, x: 5.46, y: 0.00, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 34.90);
+    tl.to("#mk5-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 37.60);
+    tl.fromTo("#mk6-ring", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 37.90);
+    tl.fromTo("#mk6-rip", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.3, duration: 0.7, ease: "power2.out", immediateRender: false }, 38.20);
+    tl.to("#mk6-ring", { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 39.00);
+    tl.fromTo("#mk6-lbl", { opacity: 0, x: 5.46, y: 0.00, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 38.00);
+    tl.to("#mk6-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 39.00);
+    tl.fromTo("#mk7-ok", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 39.30);
+    tl.to("#mk7-ok", { opacity: 0, duration: 0.18, ease: "power2.in" }, 41.50);
+    tl.fromTo("#mk7-lbl", { opacity: 0, x: 0.00, y: 5.46, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 39.40);
+    tl.to("#mk7-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 41.50);
+    tl.fromTo("#mk8-ring", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 42.00);
+    tl.fromTo("#mk8-rip", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.3, duration: 0.7, ease: "power2.out", immediateRender: false }, 42.30);
+    tl.to("#mk8-ring", { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 43.20);
+    tl.fromTo("#mk8-lbl", { opacity: 0, x: 0.00, y: 5.46, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 42.10);
+    tl.to("#mk8-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 43.20);
+    tl.fromTo("#mk9-ring", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 43.40);
+    tl.fromTo("#mk9-rip", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.3, duration: 0.7, ease: "power2.out", immediateRender: false }, 43.70);
+    tl.to("#mk9-ring", { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 44.40);
+    tl.fromTo("#mk9-lbl", { opacity: 0, x: -5.46, y: 0.00, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 43.50);
+    tl.to("#mk9-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 44.40);
+    tl.fromTo("#mk10-dot", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 46.20);
+    tl.fromTo("#mk10-arr", { opacity: 0, x: 0.00, y: -11.70 }, { opacity: 1, x: 0, y: 0, duration: 0.4, ease: "expo.out" }, 46.20);
+    tl.to("#mk10-arr", { x: 0.00, y: -3.90, duration: 0.3, ease: "power2.out" }, 46.80);
+    tl.to("#mk10-arr", { x: 0, y: 0, duration: 0.35, ease: "power2.in" }, 47.10);
+    tl.to(["#mk10-arr", "#mk10-dot"], { opacity: 0, duration: 0.18, ease: "power2.in" }, 48.40);
+    tl.fromTo("#mk10-lbl", { opacity: 0, x: 0.00, y: 5.46, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 46.30);
+    tl.to("#mk10-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 48.40);
+    tl.fromTo("#mk11-dot", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 49.40);
+    tl.fromTo("#mk11-arr", { opacity: 0, x: 0.00, y: -11.70 }, { opacity: 1, x: 0, y: 0, duration: 0.4, ease: "expo.out" }, 49.40);
+    tl.to(["#mk11-arr", "#mk11-dot"], { opacity: 0, duration: 0.18, ease: "power2.in" }, 50.80);
+    tl.fromTo("#mk11-lbl", { opacity: 0, x: 0.00, y: 5.46, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 49.50);
+    tl.to("#mk11-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 50.80);
+    tl.fromTo("#mk12-ring", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 52.00);
+    tl.fromTo("#mk12-rip", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.3, duration: 0.7, ease: "power2.out", immediateRender: false }, 52.30);
+    tl.to("#mk12-ring", { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 53.10);
+    tl.fromTo("#mk12-lbl", { opacity: 0, x: 0.00, y: 5.46, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 52.10);
+    tl.to("#mk12-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 53.10);
+    tl.fromTo("#mk13-ring", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 53.30);
+    tl.fromTo("#mk13-rip", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.3, duration: 0.7, ease: "power2.out", immediateRender: false }, 53.60);
+    tl.to("#mk13-ring", { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 54.30);
+    tl.fromTo("#mk13-lbl", { opacity: 0, x: -5.46, y: 0.00, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 53.40);
+    tl.to("#mk13-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 54.30);
+    tl.fromTo("#mk14-dot", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 58.00);
+    tl.fromTo("#mk14-arr", { opacity: 0, x: 0.00, y: -11.70 }, { opacity: 1, x: 0, y: 0, duration: 0.4, ease: "expo.out" }, 58.00);
+    tl.to("#mk14-arr", { x: 0.00, y: -3.90, duration: 0.3, ease: "power2.out" }, 58.60);
+    tl.to("#mk14-arr", { x: 0, y: 0, duration: 0.35, ease: "power2.in" }, 58.90);
+    tl.to(["#mk14-arr", "#mk14-dot"], { opacity: 0, duration: 0.18, ease: "power2.in" }, 60.00);
+    tl.fromTo("#mk14-lbl", { opacity: 0, x: 0.00, y: 5.46, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 58.10);
+    tl.to("#mk14-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 60.00);
+    tl.fromTo("#mk15-ring", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 60.60);
+    tl.fromTo("#mk15-rip", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.3, duration: 0.7, ease: "power2.out", immediateRender: false }, 60.90);
+    tl.to("#mk15-ring", { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 62.00);
+    tl.fromTo("#mk15-lbl", { opacity: 0, x: 0.00, y: 7.10, filter: "blur(6px)" }, { opacity: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 60.70);
+    tl.to("#mk15-lbl", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 62.00);
+    tl.fromTo("#av1-in", { opacity: 0, scale: 0.85, rotation: -3, filter: "blur(10px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.5)" }, 6.60);
+    tl.fromTo("#av1-in .av-l", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out", stagger: 0.35 }, 6.95);
+    tl.to("#av1-in", { opacity: 0, x: -60, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 15.88);
+    tl.fromTo("#av2-in", { opacity: 0, scale: 0.85, rotation: -3, filter: "blur(10px)" }, { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.5)" }, 64.60);
+    tl.fromTo("#av2-in .av-l", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out", stagger: 0.35 }, 64.95);
+    tl.to("#av2-in", { opacity: 0, x: -60, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 68.88);
+    tl.to(["#card", "#logo", "#prog"], { opacity: 0, filter: "blur(10px)", duration: 0.45, ease: "power3.in" }, 69.20);
+    window.__timelines["tela"] = tl;
+  </script>
+</template>

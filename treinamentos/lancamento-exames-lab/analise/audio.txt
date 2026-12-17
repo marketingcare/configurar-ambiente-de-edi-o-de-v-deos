@@ -1,0 +1,12 @@
+Vamos dar início ao treinamento de lançamento de exames laboratoriais no sistema QUER.
+O lançamento de exames laboratoriais é feito em duas etapas.
+Clínica solicita o laboratório, o laboratório recebe a solicitação na clínica.
+Agora, vamos para o passo a passo. Nessa primeira etapa, a clínica lança no sistema.
+Menú, exames laboratoriais, solicita exames pelo plano.
+Seleciona o laboratório desejado. Aqui pode ser o nome do pete ou código da carteirinha.
+Esses campos são preenchidos automaticamente.
+Seleciona o tipo de material clicando na lupa.
+Incluir o veterinário que está solicitando e o e-mail da sua clínica.
+Seleciona os exames desejados também clicando na lupa.
+Suspeite a observação. Salva!
+A segunda etapa é feita pelo laboratório.

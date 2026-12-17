@@ -1,0 +1,13 @@
+start	end	text
+0	5880	Vamos dar início ao treinamento de lançamento de exames laboratoriais no sistema QUER.
+6460	10100	O lançamento de exames laboratoriais é feito em duas etapas.
+10780	16120	Clínica solicita o laboratório, o laboratório recebe a solicitação na clínica.
+16860	22980	Agora, vamos para o passo a passo. Nessa primeira etapa, a clínica lança no sistema.
+23860	29460	Menú, exames laboratoriais, solicita exames pelo plano.
+30560	37480	Seleciona o laboratório desejado. Aqui pode ser o nome do pete ou código da carteirinha.
+38340	41420	Esses campos são preenchidos automaticamente.
+42220	45400	Seleciona o tipo de material clicando na lupa.
+46200	50620	Incluir o veterinário que está solicitando e o e-mail da sua clínica.
+50620	55600	Seleciona os exames desejados também clicando na lupa.
+58060	61100	Suspeite a observação. Salva!
+64500	68300	A segunda etapa é feita pelo laboratório.

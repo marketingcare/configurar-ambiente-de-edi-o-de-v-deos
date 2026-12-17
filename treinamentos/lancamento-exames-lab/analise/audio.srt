@@ -1,0 +1,48 @@
+1
+00:00:00,000 --> 00:00:05,880
+Vamos dar início ao treinamento de lançamento de exames laboratoriais no sistema QUER.
+
+2
+00:00:06,460 --> 00:00:10,100
+O lançamento de exames laboratoriais é feito em duas etapas.
+
+3
+00:00:10,780 --> 00:00:16,120
+Clínica solicita o laboratório, o laboratório recebe a solicitação na clínica.
+
+4
+00:00:16,860 --> 00:00:22,980
+Agora, vamos para o passo a passo. Nessa primeira etapa, a clínica lança no sistema.
+
+5
+00:00:23,860 --> 00:00:29,460
+Menú, exames laboratoriais, solicita exames pelo plano.
+
+6
+00:00:30,560 --> 00:00:37,480
+Seleciona o laboratório desejado. Aqui pode ser o nome do pete ou código da carteirinha.
+
+7
+00:00:38,340 --> 00:00:41,420
+Esses campos são preenchidos automaticamente.
+
+8
+00:00:42,220 --> 00:00:45,400
+Seleciona o tipo de material clicando na lupa.
+
+9
+00:00:46,200 --> 00:00:50,620
+Incluir o veterinário que está solicitando e o e-mail da sua clínica.
+
+10
+00:00:50,620 --> 00:00:55,600
+Seleciona os exames desejados também clicando na lupa.
+
+11
+00:00:58,060 --> 00:01:01,100
+Suspeite a observação. Salva!
+
+12
+00:01:04,500 --> 00:01:08,300
+A segunda etapa é feita pelo laboratório.
+

@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Poppins", sans-serif; color: #fff; }
+    #ab-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #ab-logo { width: 300px; height: auto; margin-bottom: 44px; }
+    #ab-kicker { font-size: 28px; font-weight: 700; letter-spacing: .32em; color: #22BFC4; margin-bottom: 10px; }
+    #ab-titulo { font-size: 118px; font-weight: 800; line-height: 1.02; letter-spacing: -.02em; text-align: center; }
+    #ab-titulo b { color: #22BFC4; font-weight: 800; }
+    #ab-sub { margin-top: 22px; font-size: 34px; font-weight: 500; color: rgba(255,255,255,.78); }
+    #ab-itens { margin-top: 46px; display: flex; gap: 22px; }
+    .ab-item { display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 600;
+      padding: 14px 26px 14px 14px; border-radius: 999px; background: rgba(255,255,255,.08); border: 2px solid rgba(34,191,196,.45); }
+    .ab-n { width: 48px; height: 48px; border-radius: 50%; background: #C9504A; display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 800; }
+  </style>
+  <div id="root" data-composition-id="abertura" data-width="1920" data-height="1080">
+    <div id="ab-wrap">
+      <img id="ab-logo" src="assets/logo-care-recortada.png" alt="CARE" />
+      <div id="ab-kicker">TREINAMENTO INTERNO</div>
+      <div id="ab-titulo">Lançamento de Exames <b>Laboratoriais</b></div>
+      <div id="ab-sub">Passo a passo no sistema CARE · Equipe interna</div>
+      <div id="ab-itens"><div class="ab-item" id="ab-item1"><span class="ab-n">1</span>Abrir a solicitação</div><div class="ab-item" id="ab-item2"><span class="ab-n">2</span>Preencher os dados</div><div class="ab-item" id="ab-item3"><span class="ab-n">3</span>Escolher os exames</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ab-logo", { opacity: 0, scale: 0.4, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "back.out(1.6)" }, 0.15);
+    tl.fromTo("#ab-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.75);
+    tl.fromTo("#ab-titulo", { opacity: 0, scale: 0.85, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.4)" }, 0.95);
+    tl.fromTo("#ab-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 1.5);
+    tl.fromTo(".ab-item", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out", stagger: 0.12 }, 1.9);
+    tl.to("#ab-wrap", { opacity: 0, scale: 1.06, filter: "blur(12px)", duration: 0.45, ease: "power3.in" }, 5.5);
+    window.__timelines["abertura"] = tl;
+  </script>
+</template>
